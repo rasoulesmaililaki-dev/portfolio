@@ -1,8 +1,11 @@
 
-/* =========================================
-   RASOUL ESMAILI | PREMIUM PORTFOLIO
-   BLACK & NEON PURPLE
-========================================= */
+/* =====================================================
+   RASOUL ESMAILI | ULTIMATE PORTFOLIO
+   BLACK • NEON PURPLE • CINEMATIC DESIGN
+===================================================== */
+
+
+/* 01. FONTS & VARIABLES */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
 
@@ -10,31 +13,53 @@
     --bg: #08070D;
     --bg-soft: #100D18;
     --card: #15111F;
+
     --purple: #A855F7;
     --purple-light: #C084FC;
     --purple-dark: #7026C9;
+
     --white: #F8F5FF;
     --muted: #A39CAF;
-    --border: rgba(192, 132, 252, 0.16);
-    --glow: rgba(168, 85, 247, 0.25);
+
+    --border: rgba(192,132,252,.17);
+    --glow: rgba(168,85,247,.28);
 }
+
+
+/* 02. RESET */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
 }
 
 body {
+    min-height: 100vh;
+    overflow-x: hidden;
+
     background:
-        radial-gradient(ellipse at 80% 10%, rgba(112,38,201,.13), transparent 35%),
-        radial-gradient(ellipse at 10% 55%, rgba(168,85,247,.08), transparent 35%),
+        radial-gradient(
+            ellipse at 80% 8%,
+            rgba(112,38,201,.15),
+            transparent 35%
+        ),
+        radial-gradient(
+            ellipse at 10% 55%,
+            rgba(168,85,247,.07),
+            transparent 35%
+        ),
         var(--bg);
+
     color: var(--white);
     font-family: 'Vazirmatn', sans-serif;
     line-height: 1.8;
-    overflow-x: hidden;
+    position: relative;
 }
 
 a {
@@ -42,14 +67,53 @@ a {
     text-decoration: none;
 }
 
+img {
+    max-width: 100%;
+}
+
 ::selection {
     background: var(--purple);
     color: white;
 }
 
-/* =========================================
-   HEADER
-========================================= */
+
+/* 03. BACKGROUND LIGHTS */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 550px;
+    height: 550px;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+body::before {
+    top: -300px;
+    left: -200px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(168,85,247,.12),
+            transparent 70%
+        );
+}
+
+body::after {
+    bottom: -300px;
+    right: -200px;
+    background:
+        radial-gradient(
+            circle,
+            rgba(112,38,201,.12),
+            transparent 70%
+        );
+}
+
+
+/* 04. HEADER */
 
 .header {
     width: min(1200px, 92%);
@@ -66,17 +130,22 @@ a {
     top: 12px;
     z-index: 100;
 
-    background: rgba(16, 13, 24, .82);
-    backdrop-filter: blur(18px);
+    background: rgba(16,13,24,.84);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
     border: 1px solid var(--border);
     border-radius: 18px;
+
+    box-shadow: 0 10px 40px rgba(0,0,0,.2);
 }
 
 .logo {
     font-family: 'DM Sans', sans-serif;
-    font-weight: 800;
     font-size: 23px;
+    font-weight: 800;
     letter-spacing: 1px;
+    white-space: nowrap;
 }
 
 .logo span {
@@ -86,39 +155,58 @@ a {
 .navigation {
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 27px;
 }
 
 .navigation a {
     color: var(--muted);
-    font-size: 14px;
-    transition: .3s;
+    font-size: 13px;
+    transition: color .3s ease;
+    position: relative;
+}
+
+.navigation a::after {
+    content: "";
+    position: absolute;
+    bottom: -7px;
+    right: 0;
+    width: 0;
+    height: 2px;
+    background: var(--purple-light);
+    transition: width .3s ease;
 }
 
 .navigation a:hover {
-    color: var(--purple-light);
+    color: var(--white);
+}
+
+.navigation a:hover::after {
+    width: 100%;
 }
 
 .header-button {
-    padding: 9px 20px;
+    padding: 10px 20px;
     border-radius: 10px;
+
     background: var(--purple);
     color: white;
+
     font-family: 'DM Sans', sans-serif;
     font-weight: 700;
     font-size: 13px;
-    transition: .3s;
+
+    transition: .3s ease;
+    white-space: nowrap;
 }
 
 .header-button:hover {
     background: var(--purple-light);
     box-shadow: 0 0 25px var(--glow);
-    transform: translateY(-2px);
+    transform: translateY(-3px);
 }
 
-/* =========================================
-   HERO
-========================================= */
+
+/* 05. HERO */
 
 .hero {
     width: min(1150px, 90%);
@@ -139,46 +227,64 @@ a {
 
 .eyebrow {
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 3px;
+
     margin-bottom: 20px;
 }
 
 .hero h1 {
     font-size: clamp(35px, 5vw, 61px);
     font-weight: 800;
-    line-height: 1.5;
+    line-height: 1.6;
     margin-bottom: 12px;
 }
 
 .name-hower {
-    color: var(--purple-light);
-    text-shadow: 0 0 25px var(--glow);
     display: inline-block;
+    color: var(--purple-light);
+
+    text-shadow: 0 0 25px var(--glow);
+
+    transition:
+        transform .35s ease,
+        color .35s ease;
+
+    cursor: default;
+}
+
+.name-hower:hover {
+    transform: translateY(-5px) scale(1.045);
+    color: white;
 }
 
 .english-title {
     color: #C7B5DA;
+
     font-family: 'DM Sans', sans-serif;
     font-size: clamp(19px, 2.5vw, 26px);
+
     margin-bottom: 22px;
 }
 
 .description {
-    color: var(--muted);
-    font-size: 16px;
+    color: #C2B9CE;
+    font-size: 15px;
     max-width: 520px;
-    line-height: 2.1;
+    line-height: 2.3;
 }
 
 .english-description {
-    color: #837A91;
+    color: var(--muted);
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
+
     direction: ltr;
     text-align: left;
+
     margin-top: 12px;
 }
 
@@ -191,16 +297,29 @@ a {
 
 .primary-button,
 .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
     padding: 13px 25px;
     border-radius: 11px;
+
     font-weight: 700;
     font-size: 14px;
-    transition: .3s;
+
+    transition: .3s ease;
 }
 
 .primary-button {
-    background: linear-gradient(135deg, #A855F7, #7026C9);
+    background:
+        linear-gradient(
+            135deg,
+            #A855F7,
+            #7026C9
+        );
+
     color: white;
+
     box-shadow: 0 8px 30px rgba(168,85,247,.2);
 }
 
@@ -212,16 +331,17 @@ a {
 .secondary-button {
     border: 1px solid var(--border);
     color: var(--white);
+    background: rgba(255,255,255,.02);
 }
 
 .secondary-button:hover {
     border-color: var(--purple-light);
     color: var(--purple-light);
+    transform: translateY(-4px);
 }
 
-/* =========================================
-   PROFILE IMAGE
-========================================= */
+
+/* 06. PROFILE IMAGE */
 
 .hero-visual {
     display: flex;
@@ -236,24 +356,27 @@ a {
     padding: 8px;
     border-radius: 30px;
 
-    background: linear-gradient(
-        145deg,
-        var(--purple-light),
-        #26113C 50%,
-        var(--purple-dark)
-    );
+    background:
+        linear-gradient(
+            145deg,
+            var(--purple-light),
+            #26113C 50%,
+            var(--purple-dark)
+        );
 
     box-shadow:
         0 0 35px rgba(168,85,247,.23),
         0 25px 80px rgba(0,0,0,.4);
 
     transform: rotate(2deg);
-    transition: .4s;
+    transition: .4s ease;
 }
 
 .image-frame:hover {
     transform: rotate(0) scale(1.025);
-    box-shadow: 0 0 55px rgba(168,85,247,.35);
+
+    box-shadow:
+        0 0 55px rgba(168,85,247,.35);
 }
 
 .profile-photo {
@@ -267,30 +390,33 @@ a {
 .floating-text {
     margin-top: 30px;
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 4px;
 }
 
-/* =========================================
-   GENERAL SECTIONS
-========================================= */
+
+/* 07. GENERAL SECTIONS */
 
 .section {
     width: min(1050px, 88%);
     margin: 65px auto;
     padding: 75px 55px;
 
-    background: linear-gradient(
-        145deg,
-        rgba(21,17,31,.85),
-        rgba(13,10,19,.75)
-    );
+    background:
+        linear-gradient(
+            145deg,
+            rgba(21,17,31,.88),
+            rgba(13,10,19,.78)
+        );
 
     border: 1px solid var(--border);
     border-radius: 25px;
+
     position: relative;
+    z-index: 1;
 }
 
 .section-title {
@@ -306,9 +432,8 @@ a {
     max-width: 750px;
 }
 
-/* =========================================
-   SKILLS
-========================================= */
+
+/* 08. SKILLS */
 
 .skills-grid {
     display: grid;
@@ -320,26 +445,30 @@ a {
 .skill-card {
     padding: 24px 12px;
     text-align: center;
+
     background: rgba(168,85,247,.06);
     border: 1px solid var(--border);
     border-radius: 15px;
 
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
     font-weight: 700;
-    transition: .3s;
+
+    transition: .3s ease;
 }
 
 .skill-card:hover {
     background: rgba(168,85,247,.15);
     border-color: var(--purple);
+
     box-shadow: 0 0 25px var(--glow);
+
     transform: translateY(-6px);
 }
 
-/* =========================================
-   PROJECTS
-========================================= */
+
+/* 09. PROJECTS */
 
 .projects-grid {
     display: grid;
@@ -350,53 +479,74 @@ a {
 
 .project-card {
     padding: 15px;
+
     background: var(--bg-soft);
     border: 1px solid var(--border);
     border-radius: 18px;
+
     overflow: hidden;
-    transition: .3s;
+    transition: .35s ease;
 }
 
 .project-card:hover {
     transform: translateY(-7px);
     border-color: var(--purple);
-    box-shadow: 0 12px 35px rgba(168,85,247,.12);
+
+    box-shadow:
+        0 12px 35px rgba(168,85,247,.12);
 }
 
 .project-image {
     min-height: 180px;
+
     display: grid;
     place-items: center;
+
     border-radius: 12px;
+
     background:
-        radial-gradient(circle, rgba(168,85,247,.25), transparent 65%),
+        radial-gradient(
+            circle,
+            rgba(168,85,247,.25),
+            transparent 65%
+        ),
         #1B1428;
+
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 17px;
     font-weight: 800;
     letter-spacing: 3px;
+
     margin-bottom: 20px;
+
+    transition: .35s;
+}
+
+.project-card:hover .project-image {
+    letter-spacing: 5px;
 }
 
 .project-card h3 {
     font-family: 'DM Sans', sans-serif;
     font-size: 18px;
-    margin-bottom: 5px;
+    margin: 5px;
 }
 
 .project-card p {
     color: var(--muted);
     font-size: 13px;
+    margin: 5px;
 }
 
-/* =========================================
-   CONTACT
-========================================= */
+
+/* 10. CONTACT */
 
 .contact {
     text-align: center;
     overflow: hidden;
+    padding: 90px 35px;
 }
 
 .contact .eyebrow {
@@ -417,15 +567,19 @@ a {
     flex-direction: column;
     align-items: center;
     gap: 8px;
+
     padding: 25px;
+
     background: rgba(168,85,247,.07);
     border: 1px solid var(--border);
     border-radius: 18px;
-    transition: .3s;
+
+    transition: .3s ease;
 }
 
 .instagram-link span {
     color: var(--muted);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -434,6 +588,7 @@ a {
 
 .instagram-link strong {
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 23px;
 }
@@ -441,78 +596,336 @@ a {
 .instagram-link:hover {
     border-color: var(--purple);
     background: rgba(168,85,247,.13);
+
     box-shadow: 0 0 30px var(--glow);
+
     transform: translateY(-4px);
 }
 
+
+/* 11. SPECIAL M SECTION */
+
 .commitment {
     max-width: 520px;
-    margin: 35px auto 0;
-    padding: 35px 20px;
+    margin: 40px auto 0;
+    padding: 40px 22px;
 
-    background: linear-gradient(
-        145deg,
-        rgba(168,85,247,.12),
-        rgba(21,17,31,.9)
-    );
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(168,85,247,.15),
+            transparent 75%
+        ),
+        linear-gradient(
+            145deg,
+            rgba(21,17,31,.95),
+            rgba(13,10,19,.95)
+        );
 
-    border: 1px solid rgba(192,132,252,.25);
+    border: 1px solid rgba(192,132,252,.28);
     border-radius: 22px;
 
     box-shadow: 0 0 35px rgba(168,85,247,.08);
+
+    position: relative;
+    overflow: hidden;
+
+    transition: .4s ease;
+}
+
+.commitment:hover {
+    border-color: var(--purple-light);
+
+    box-shadow:
+        0 0 45px rgba(168,85,247,.2);
+
+    transform: translateY(-5px);
+}
+
+.commitment::before {
+    content: "";
+    position: absolute;
+    inset: -50%;
+
+    background:
+        conic-gradient(
+            transparent,
+            rgba(168,85,247,.1),
+            transparent 30%
+        );
+
+    animation: mOrbit 8s linear infinite;
+
+    pointer-events: none;
+}
+
+.commitment > * {
+    position: relative;
+    z-index: 1;
 }
 
 .heart {
     display: block;
     color: var(--purple-light);
-    font-size: 35px;
-    margin-bottom: 10px;
+    font-size: 38px;
+    margin-bottom: 12px;
+
     text-shadow: 0 0 20px var(--glow);
+
+    animation: heartBeat 2s ease-in-out infinite;
 }
 
 .commitment h3 {
     color: var(--white);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 18px;
     letter-spacing: 3px;
 }
 
 .initial {
+    display: block;
+
     color: var(--purple-light);
+
     font-family: 'DM Sans', sans-serif;
-    font-size: 53px;
+    font-size: 68px;
     font-weight: 800;
+
     margin: 12px 0;
-    text-shadow: 0 0 25px var(--glow);
+
+    text-shadow:
+        0 0 15px var(--purple),
+        0 0 40px var(--purple-dark);
+
+    animation: mGlow 3s ease-in-out infinite;
 }
 
 .commitment p {
-    color: var(--muted);
+    color: var(--white);
+
     font-family: 'DM Sans', sans-serif;
     font-size: 14px;
 }
 
-/* =========================================
-   FOOTER
-========================================= */
+
+/* 12. M ANIMATIONS */
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    15% {
+        transform: scale(1.18);
+    }
+
+    30% {
+        transform: scale(1);
+    }
+
+    45% {
+        transform: scale(1.12);
+    }
+}
+
+@keyframes mGlow {
+    0%, 100% {
+        text-shadow: 0 0 12px var(--purple);
+    }
+
+    50% {
+        text-shadow:
+            0 0 30px var(--purple),
+            0 0 55px var(--purple-dark);
+    }
+}
+
+@keyframes mOrbit {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* 13. FOOTER */
 
 .footer {
     padding: 35px 20px;
     text-align: center;
+
     color: #777083;
+
     font-family: 'DM Sans', sans-serif;
     font-size: 12px;
+
     border-top: 1px solid var(--border);
     margin-top: 90px;
+
+    position: relative;
+    z-index: 1;
 }
 
 .footer p + p {
     margin-top: 5px;
 }
 
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+
+/* 14. MOUSE GLOW */
+
+.cursor-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(153,51,255,.25) 0%,
+            rgba(112,30,210,.10) 40%,
+            transparent 70%
+        );
+
+    pointer-events: none;
+    z-index: 9999;
+
+    filter: blur(15px);
+
+    will-change: transform;
+
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+body:hover .cursor-glow {
+    opacity: 1;
+}
+
+
+/* 15. CINEMATIC INTRO */
+
+#portfolio-intro {
+    position: fixed;
+    inset: 0;
+
+    z-index: 100000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(112,38,201,.17),
+            transparent 55%
+        ),
+        #060509;
+
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity .9s ease,
+        visibility .9s ease;
+}
+
+#portfolio-intro.intro-hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-small {
+    color: var(--purple-light);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 6px;
+
+    text-align: center;
+
+    animation: introReveal 1.2s ease both;
+}
+
+.intro-name {
+    color: white;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(25px, 6vw, 52px);
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    margin: 25px 15px;
+
+    text-align: center;
+
+    text-shadow: 0 0 25px var(--purple);
+
+    animation: introReveal 1.6s ease both;
+}
+
+.intro-line {
+    width: min(230px, 60vw);
+    height: 2px;
+
+    background: rgba(168,85,247,.15);
+
+    overflow: hidden;
+}
+
+.intro-line span {
+    display: block;
+    height: 100%;
+    width: 0;
+
+    background: var(--purple-light);
+
+    box-shadow: 0 0 18px var(--purple);
+
+    animation: introLoad 2.2s ease forwards;
+}
+
+.intro-tagline {
+    color: var(--muted);
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+
+    margin-top: 22px;
+
+    animation: introReveal 2s ease both;
+}
+
+@keyframes introReveal {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes introLoad {
+    to {
+        width: 100%;
+    }
+}
+
+
+/* 16. TABLET */
 
 @media (max-width: 850px) {
 
@@ -540,14 +953,20 @@ a {
     }
 }
 
+
+/* 17. MOBILE */
+
 @media (max-width: 600px) {
 
     .header {
         position: relative;
         top: 0;
+
         margin-top: 10px;
+
         flex-wrap: wrap;
         justify-content: center;
+
         border-radius: 14px;
     }
 
@@ -557,9 +976,12 @@ a {
 
     .navigation {
         width: 100%;
+
         justify-content: center;
         flex-wrap: wrap;
+
         gap: 10px 18px;
+
         order: 3;
     }
 
@@ -574,8 +996,11 @@ a {
 
     .hero {
         grid-template-columns: 1fr;
+
         text-align: center;
+
         gap: 45px;
+
         padding: 65px 0;
     }
 
@@ -587,8 +1012,17 @@ a {
         order: 2;
     }
 
+    .eyebrow {
+        text-align: center;
+    }
+
     .hero h1 {
         font-size: 34px;
+    }
+
+    .english-title {
+        text-align: center;
+        font-size: 19px;
     }
 
     .description {
@@ -608,10 +1042,18 @@ a {
         width: min(270px, 85%);
     }
 
+    .floating-text {
+        font-size: 10px;
+        letter-spacing: 3px;
+    }
+
     .section {
         width: 92%;
+
         margin: 35px auto;
+
         padding: 40px 22px;
+
         border-radius: 19px;
     }
 
@@ -656,81 +1098,44 @@ a {
         margin-top: 55px;
         padding: 28px 15px;
     }
+
+    .intro-small {
+        letter-spacing: 3px;
+    }
+
+    .intro-tagline {
+        letter-spacing: 2px;
+    }
 }
 
+
+/* 18. TOUCH DEVICES */
+
+@media (hover: none) {
+
+    .cursor-glow {
+        display: none;
+    }
+
+    .skill-card:hover,
+    .project-card:hover,
+    .image-frame:hover {
+        transform: none;
+    }
+
+}
+
+
+/* 19. ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
     }
-}
 
-/* CONTACT SECTION */
-
-.contact {
-    text-align: center;
-    padding: 100px 20px;
-}
-
-.contact-description {
-    color: #a39caf;
-    margin: 20px 0 45px;
-}
-
-.instagram-box {
-    margin: 35px auto;
-}
-
-.contact-label {
-    display: block;
-    color: #a39caf;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 14px;
-}
-
-.instagram-link {
-    color: #c084fc;
-    font-size: 25px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.instagram-link:hover {
-    color: #fff;
-    text-shadow: 0 0 15px #a855f7;
-}
-
-.commitment-box {
-    max-width: 380px;
-    margin: 65px auto 0;
-    padding: 35px 20px;
-    border: 1px solid rgba(168, 85, 247, 0.3);
-    border-radius: 18px;
-    background: rgba(168, 85, 247, 0.05);
-    box-shadow: 0 0 30px rgba(168, 85, 247, 0.08);
-}
-
-.commitment-letter {
-    display: block;
-    color: #c084fc;
-    font-size: 65px;
-    font-weight: 700;
-    text-shadow: 0 0 25px #a855f7;
-    margin-bottom: 15px;
-}
-
-.commitment-box p {
-    color: #f8f5ff;
-    font-size: 16px;
-    margin-bottom: 12px;
-}
-
-.commitment-caption {
-    color: #a39caf;
-    font-size: 11px;
-    letter-spacing: 2px;
 }
