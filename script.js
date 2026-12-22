@@ -1,169 +1,101 @@
+(() => {
+  const welcome = document.getElementById('welcomeScreen');
+  const enterButton = document.getElementById('enterSite');
+  const site = document.getElementById('siteShell');
+  const languageButton = document.getElementById('languageToggle');
+  const menuToggle = document.getElementById('menuToggle');
+  const navigation = document.getElementById('navigation');
+  const form = document.getElementById('contactForm');
+  const phoneNumber = '989372654035';
 
-/* =====================================================
-   RASOUL ESMAILI | PREMIUM PORTFOLIO
-   MOUSE GLOW • CINEMATIC INTRO • M INTERACTION
-===================================================== */
+  function setLanguage(language) {
+    const isEnglish = language === 'en';
+    document.documentElement.lang = isEnglish ? 'en' : 'fa';
+    document.documentElement.dir = isEnglish ? 'ltr' : 'rtl';
+    document.body.dir = isEnglish ? 'ltr' : 'rtl';
+    document.title = isEnglish ? 'RASOUL DIGITAL | Digital Design & Development' : 'RASOUL DIGITAL | طراحی و توسعه دیجیتال';
 
-document.addEventListener("DOMContentLoaded", () => {
-
-
-    /* ==============================================
-       01. MOUSE FOLLOWING PURPLE GLOW
-    ============================================== */
-
-    const cursorGlow = document.querySelector(".cursor-glow");
-
-    if (
-        cursorGlow &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches
-    ) {
-
-        let mouseX = -500;
-        let mouseY = -500;
-
-        let glowX = -500;
-        let glowY = -500;
-
-        document.addEventListener("mousemove", (event) => {
-
-            mouseX = event.clientX;
-            mouseY = event.clientY;
-
-            cursorGlow.style.opacity = "1";
-
-        });
-
-        document.addEventListener("mouseleave", () => {
-            cursorGlow.style.opacity = "0";
-        });
-
-        document.addEventListener("mouseenter", () => {
-            cursorGlow.style.opacity = "1";
-        });
-
-        function animateGlow() {
-
-            glowX += (mouseX - glowX) * 0.12;
-            glowY += (mouseY - glowY) * 0.12;
-
-            cursorGlow.style.transform =
-                `translate3d(${glowX - 150}px, ${glowY - 150}px, 0)`;
-
-            requestAnimationFrame(animateGlow);
-        }
-
-        animateGlow();
-
-    }
-
-
-    /* ==============================================
-       02. CINEMATIC INTRO ANIMATION
-    ============================================== */
-
-    const intro = document.getElementById("portfolio-intro");
-
-    if (intro) {
-
-        document.body.classList.add("intro-active");
-
-        // زمان نمایش صفحه شروع
-        setTimeout(() => {
-
-            intro.classList.add("intro-hidden");
-
-            document.body.classList.remove("intro-active");
-
-            // حذف کامل صفحه شروع
-            setTimeout(() => {
-
-                intro.remove();
-
-            }, 1000);
-
-        }, 3000);
-
-    }
-
-
-    /* ==============================================
-       03. SPECIAL M SECTION INTERACTION
-    ============================================== */
-
-    const commitment = document.querySelector(".commitment");
-
-    const heart = document.querySelector(".heart");
-
-    const initial = document.querySelector(".initial");
-
-    if (commitment) {
-
-        commitment.addEventListener("mouseenter", () => {
-
-            commitment.classList.add("m-active");
-
-        });
-
-        commitment.addEventListener("mouseleave", () => {
-
-            commitment.classList.remove("m-active");
-
-        });
-
-    }
-
-
-    /* ==============================================
-       04. SMOOTH SECTION NAVIGATION
-    ============================================== */
-
-    document.querySelectorAll('a[href^="#"]').forEach((link) => {
-
-        link.addEventListener("click", (event) => {
-
-            const targetId = link.getAttribute("href");
-
-            if (!targetId || targetId === "#") return;
-
-            const target = document.querySelector(targetId);
-
-            if (target) {
-
-                event.preventDefault();
-
-                target.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-
-            }
-
-        });
-
+    document.querySelectorAll('[data-fa][data-en]').forEach((element) => {
+      element.innerHTML = isEnglish ? element.dataset.en : element.dataset.fa;
     });
+    document.querySelectorAll('[data-placeholder-fa][data-placeholder-en]').forEach((element) => {
+      element.placeholder = isEnglish ? element.dataset.placeholderEn : element.dataset.placeholderFa;
+    });
+    languageButton.textContent = isEnglish ? 'FA' : 'EN';
+    languageButton.setAttribute('aria-label', isEnglish ? 'Switch to Persian' : 'Switch to English');
+    localStorage.setItem('rasoul-language', language);
+  }
 
+  const savedLanguage = localStorage.getItem('rasoul-language');
+  setLanguage(savedLanguage === 'en' ? 'en' : 'fa');
 
-    /* ==============================================
-       05. PROFILE IMAGE FALLBACK
-    ============================================== */
+  function enterWebsite() {
+    welcome.classList.add('leaving');
+    site.inert = false;
+    site.classList.add('site-visible');
+    document.body.classList.add('site-open');
+    window.setTimeout(() => {
+      welcome.hidden = true;
+      document.getElementById('home').setAttribute('tabindex', '-1');
+      document.getElementById('home').focus({ preventScroll: true });
+    }, 900);
+  }
+  enterButton.addEventListener('click', enterWebsite);
 
-    const profilePhoto = document.querySelector(".profile-photo");
+  languageButton.addEventListener('click', () => {
+    setLanguage(document.documentElement.lang === 'fa' ? 'en' : 'fa');
+  });
 
-    if (profilePhoto) {
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navigation.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+    menuToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  });
 
-        profilePhoto.addEventListener("error", () => {
+  navigation.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navigation.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 
-            console.warn("Profile image could not be loaded.");
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const english = document.documentElement.lang === 'en';
+    const name = data.get('name').trim();
+    const email = data.get('email').trim();
+    const service = data.get('service');
+    const message = data.get('message').trim();
+    const heading = english ? 'New project request — RASOUL DIGITAL' : 'درخواست همکاری جدید — RASOUL DIGITAL';
+    const body = english
+      ? `Name: ${name}\nEmail: ${email}\nService: ${service}\nProject details: ${message}`
+      : `نام: ${name}\nایمیل: ${email}\nخدمت موردنیاز: ${service}\nتوضیحات پروژه: ${message}`;
+    const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(`${heading}\n\n${body}`)}`;
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+  });
 
-        });
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          currentObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealItems.forEach((item) => observer.observe(item));
+  } else {
+    revealItems.forEach((item) => item.classList.add('visible'));
+  }
 
-    }
-
-
-    /* ==============================================
-       06. PAGE LOADED
-    ============================================== */
-
-    document.body.classList.add("page-loaded");
-
-});
+  const glow = document.querySelector('.cursor-glow');
+  if (glow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    window.addEventListener('pointermove', (event) => {
+      glow.style.left = `${event.clientX}px`;
+      glow.style.top = `${event.clientY}px`;
+    }, { passive: true });
+  }
+})();
